@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>حساب معدلات الطلبة الجامعيين</title>
+  <meta name="description" content="احسب معدلك الجامعي بدقة — جميع التخصصات الجزائرية"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300..900&family=Inter:wght@300..800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- SVG ring gradient (hidden) -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#6366f1"/>
+        <stop offset="100%" stop-color="#a78bfa"/>
+      </linearGradient>
+    </defs>
+  </svg>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <svg class="logo-svg" viewBox="0 0 44 44" fill="none" aria-label="شعار الموقع">
+        <rect width="44" height="44" rx="12" fill="url(#lg)"/>
+        <path d="M10 32L10 20 15 20 15 32" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 32L18 14 23 14 23 32" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+        <path d="M26 32L26 22 31 22 31 32" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <path d="M8 32H36" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="44" y2="44"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-title" id="logo-title">حساب المعدلات</span>
+        <span class="logo-sub" id="logo-sub">الجامعي الجزائري 2025/2026</span>
+      </div>
+    </div>
+    <div class="header-acts">
+      <!-- visitor counter -->
+      <div class="visitor-badge" id="visitor-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span id="visitor-count">—</span>
+      </div>
+      <button class="hbtn" id="lang-btn" onclick="toggleLang()">EN</button>
+      <button class="hbtn" id="admin-btn" onclick="showScreen('admin-login')" title="Admin">⚙</button>
+      <button class="ibtn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="theme-icon">
+          <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="dot dot-g"></span>
+      <span id="hero-badge-txt">الجمهورية الجزائرية — 2025/2026</span>
+    </div>
+    <h1 class="hero-title">
+      <span id="hero-t1">احسب معدلك</span>
+      <span class="hero-accent" id="hero-t2"> بدقة وسهولة</span>
+    </h1>
+    <p class="hero-desc" id="hero-desc">اختر تخصصك، أدخل نقاطك، واحصل على معدلك الوزني فوراً مع تفاصيل كل مادة</p>
+    <div class="formula-pill">
+      <span id="formula-lbl">معادلة الحساب:</span>
+      <code>Note = (Examen × %) + (Continu × %)</code>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+
+  <!-- ===== SCREEN: WELCOME ===== -->
+  <div class="screen active" id="screen-welcome">
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span id="lbl-choose-prog">اختر تخصصك</span>
+        </span>
+      </div>
+      <div class="card-body">
+        <div class="welcome-grid">
+          <div class="step-card">
+            <div class="step-icon" style="background:var(--prbg)">🎓</div>
+            <div class="step-title" id="step1-t">اختر التخصص</div>
+            <div class="step-desc" id="step1-d">اختر من أكثر من 12 تخصصاً جامعياً جزائرياً معتمداً مع مواد مُعبأة مسبقاً</div>
+          </div>
+          <div class="step-card">
+            <div class="step-icon" style="background:var(--grbg)">📝</div>
+            <div class="step-title" id="step2-t">أدخل نقاطك</div>
+            <div class="step-desc" id="step2-d">نسب الاختبار والأعمال الموجهة مُعبأة أوتوماتيكياً ويمكن تعديلها. أضف TP اختيارياً</div>
+          </div>
+          <div class="step-card">
+            <div class="step-icon" style="background:var(--ambg)">📊</div>
+            <div class="step-title" id="step3-t">احصل على النتيجة</div>
+            <div class="step-desc" id="step3-d">معدل وزني فوري مع تقدير وتوصية وتفاصيل كل مادة</div>
+          </div>
+        </div>
+
+        <!-- Program selector -->
+        <div style="display:flex;flex-direction:column;gap:var(--sp3)">
+          <label style="font-size:var(--ts);font-weight:700;color:var(--tx2)" id="prog-lbl">اختر تخصصك:</label>
+          <div class="program-select-wrap">
+            <select class="program-select" id="program-select" onchange="onProgramChange(this.value)">
+              <option value="" id="prog-placeholder">— اختر التخصص والسداسي —</option>
+            </select>
+            <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+
+        <div style="margin-top:var(--sp6);display:flex;justify-content:flex-end">
+          <button class="btn btn-primary btn-lg" onclick="goToCalc()" id="btn-start">
+            <span id="btn-start-txt">ابدأ الحساب</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: USER INFO (optional) ===== -->
+  <div class="screen" id="screen-userinfo">
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span id="lbl-user-info">معلوماتك <span class="optional-tag" id="opt-tag">اختياري</span></span>
+        </span>
+        <button class="btn btn-ghost" onclick="skipUserInfo()" id="btn-skip">تخطي →</button>
+      </div>
+      <div class="card-body">
+        <p style="font-size:var(--ts);color:var(--tx2);margin-bottom:var(--sp5)" id="userinfo-desc">
+          أدخل اسمك ورقم تسجيلك — هذا اختياري تماماً. ستُحفظ نتيجتك مع هذه المعلومات في قاعدة البيانات.
+        </p>
+        <div class="user-form">
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label" for="inp-name" id="lbl-name">الاسم الكامل</label>
+            <input type="text" class="form-input" id="inp-name" placeholder="مثال: محمد بوعزة" maxlength="80" autocomplete="name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inp-regnum" id="lbl-regnum">رقم التسجيل</label>
+            <input type="text" class="form-input" id="inp-regnum" placeholder="مثال: 202312345" maxlength="20" autocomplete="off"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inp-univ" id="lbl-univ">الجامعة</label>
+            <input type="text" class="form-input" id="inp-univ" placeholder="مثال: جامعة البليدة 1" maxlength="80"/>
+          </div>
+        </div>
+        <div style="margin-top:var(--sp6);display:flex;gap:var(--sp3);justify-content:flex-end;flex-wrap:wrap">
+          <button class="btn btn-ghost" onclick="skipUserInfo()" id="btn-skip2">تخطي</button>
+          <button class="btn btn-primary" onclick="confirmUserInfo()" id="btn-confirm-info">
+            <span id="btn-confirm-txt">متابعة</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: CALCULATOR ===== -->
+  <div class="screen" id="screen-calc">
+    <!-- Result panel (shown after calc) -->
+    <div id="result-panel" style="display:none;" class="result-panel">
+      <!-- User strip -->
+      <div class="user-info-strip" id="result-user-strip" style="display:none"></div>
+
+      <!-- GPA ring -->
+      <div class="result-gpa-wrap">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" class="ring-track"/>
+            <circle cx="60" cy="60" r="52" class="ring-fill" id="ring-circle"/>
+          </svg>
+          <div class="ring-inner">
+            <span class="ring-val" id="ring-val">0.00</span>
+            <span class="ring-lbl">/20</span>
+          </div>
+        </div>
+        <div class="result-meta">
+          <div class="result-app" id="result-app"></div>
+          <div class="stats">
+            <div class="stat"><span class="stat-v" id="st-cr">0</span><span class="stat-l" id="lbl-cr">رصيد محصّل</span></div>
+            <div class="stat-div"></div>
+            <div class="stat"><span class="stat-v" id="st-tcr">0</span><span class="stat-l" id="lbl-tcr">إجمالي الرصيد</span></div>
+            <div class="stat-div"></div>
+            <div class="stat"><span class="stat-v" id="st-pass">0</span><span class="stat-l" id="lbl-pass">ناجح</span></div>
+            <div class="stat-div"></div>
+            <div class="stat"><span class="stat-v" id="st-fail">0</span><span class="stat-l" id="lbl-fail">راسب</span></div>
+          </div>
+          <div class="advice-box" id="advice-box"></div>
+        </div>
+      </div>
+
+      <!-- Meter -->
+      <div class="meter-row">
+        <div class="meter-lbl"><span id="lbl-pct">نسبة الإنجاز</span><span id="meter-pct-val">0%</span></div>
+        <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
+      </div>
+
+      <!-- Breakdown -->
+      <div class="bk-title" id="lbl-detail">تفصيل النتائج</div>
+      <div class="bk-wrap">
+        <table class="bk-tbl">
+          <thead>
+            <tr>
+              <th id="bk-h1">المادة</th>
+              <th id="bk-h2">اختبار</th>
+              <th id="bk-h3">أ. موجهة</th>
+              <th id="bk-h4">TP</th>
+              <th id="bk-h5">النقطة</th>
+              <th id="bk-h6">معامل</th>
+              <th id="bk-h7">رصيد</th>
+              <th id="bk-h8">الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="bk-body"></tbody>
+        </table>
+      </div>
+
+      <div class="result-acts">
+        <button class="btn btn-ghost" onclick="copyRes()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="btn-copy">نسخ النتائج</span>
+        </button>
+        <button class="btn btn-ghost" onclick="window.print()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span id="btn-print">طباعة</span>
+        </button>
+        <button class="btn btn-ghost" onclick="goToCalc();document.getElementById('result-panel').style.display='none'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 19l-7-7 7-7M4 12h16"/></svg>
+          <span id="btn-back">تعديل</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Subjects card -->
+    <div class="card subjects-card">
+      <div class="card-hd">
+        <span class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span id="lbl-subjects">المواد الدراسية</span>
+          <span class="cnt-badge" id="cnt-badge">0</span>
+        </span>
+        <div style="display:flex;gap:var(--sp2);align-items:center">
+          <button class="btn btn-ghost" onclick="showScreen('screen-welcome')" style="font-size:var(--tx)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 19l-7-7 7-7"/></svg>
+            <span id="btn-change-prog">تغيير التخصص</span>
+          </button>
+          <button class="btn-add btn" onclick="addSubject()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            <span id="btn-add-sub">إضافة مادة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- subjects table -->
+      <div class="subjects-tbl-wrap" style="border:none;border-radius:0">
+        <table class="subjects-tbl">
+          <thead>
+            <tr>
+              <th id="th-name">المادة</th>
+              <th id="th-coeff">معامل</th>
+              <th id="th-cr">رصيد</th>
+              <th id="th-exam">اختبار <span style="font-weight:400;color:var(--tx3)" id="th-exam-pct">60%</span></th>
+              <th id="th-td">أعمال موجهة <span style="font-weight:400;color:var(--tx3)" id="th-td-pct">40%</span></th>
+              <th id="th-tp">TP</th>
+              <th id="th-note">النقطة</th>
+              <th id="th-del">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="sub-body"></tbody>
+        </table>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-ghost" onclick="addSubject()" id="btn-add2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          <span id="btn-add2-txt">إضافة مادة</span>
+        </button>
+        <button class="btn btn-danger" onclick="clearAll()" id="btn-clear">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+          <span id="btn-clear-txt">مسح الكل</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Calc button -->
+    <div class="calc-wrap">
+      <button class="btn-calc" onclick="calculate()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 7h6M9 12h2M15 12h.01M9 17h2M15 17h.01"/></svg>
+        <span id="btn-calc-txt">احسب المعدل</span>
+      </button>
+      <p class="calc-hint" id="calc-hint">اضغط لحساب معدلك الوزني الفوري</p>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: ADMIN LOGIN ===== -->
+  <div class="screen" id="screen-admin-login">
+    <div class="card" style="max-width:420px;margin:0 auto">
+      <div class="card-hd"><span class="card-title">⚙ لوحة الأدمن</span></div>
+      <div class="card-body admin-login">
+        <div class="form-group">
+          <label class="form-label">كلمة السر</label>
+          <input type="password" class="form-input" id="admin-pw-inp" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkAdmin()"/>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="checkAdmin()">دخول</button>
+        <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="showScreen('screen-welcome')">رجوع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: ADMIN DASHBOARD ===== -->
+  <div class="screen" id="screen-admin">
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-title">⚙ لوحة الأدمن — جميع النتائج</span>
+        <div style="display:flex;gap:var(--sp2)">
+          <button class="btn btn-ghost" onclick="loadAdminData()" style="font-size:var(--tx)">🔄 تحديث</button>
+          <button class="btn btn-ghost" onclick="exportCSV()" style="font-size:var(--tx)">📥 CSV</button>
+          <button class="btn btn-danger" style="font-size:var(--tx)" onclick="adminLogout()">خروج</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="admin-stat-grid" id="admin-stats"></div>
+        <div class="admin-table-wrap">
+          <table class="bk-tbl">
+            <thead>
+              <tr>
+                <th>#</th><th>الاسم</th><th>رقم التسجيل</th><th>الجامعة</th>
+                <th>التخصص</th><th>المعدل</th><th>التقدير</th><th>التاريخ</th>
+              </tr>
+            </thead>
+            <tbody id="admin-body">
+              <tr><td colspan="8" style="text-align:center;padding:var(--sp8);color:var(--tx3)">جارٍ التحميل...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span id="footer-txt">حساب معدلات الطلبة الجامعيين · الجمهورية الجزائرية · 2025/2026</span>
+</footer>
+
+<script src="data.js"></script>
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
